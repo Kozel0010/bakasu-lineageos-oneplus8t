@@ -11,9 +11,10 @@ exec 8>"$WORK/build.lock"
 flock -n 8
 exec > >(tee "$DIST/build.log") 2>&1
 python3 "$ROOT/scripts/inputs.py" ${BUILD_DATE:+--date "$BUILD_DATE"} --output "$WORK/input"
-readarray -t values < <(python3 -c 'import json,sys;x=json.load(open(sys.argv[1]));print(x["kernel_commit"]);print(x["boot"]["sha256"])' "$WORK/input/inputs.json")
+readarray -t values < <(python3 -c 'import json,sys;x=json.load(open(sys.argv[1]));print(x["kernel_commit"]);print(x["boot"]["sha256"]);print(x["bakasu_commit"])' "$WORK/input/inputs.json")
 KERNEL_REV=${values[0]}
 BOOT_SHA=${values[1]}
+BAKASU_REV=${values[2]}
 fetch() {
   local dir=$1 url=$2 rev=$3
   test ! -e "$dir" || { echo "Refusing existing source: $dir" >&2; exit 1; }
@@ -24,7 +25,7 @@ fetch() {
   test "$(git -C "$dir" rev-parse HEAD)" = "$rev"
 }
 fetch "$WORK/kernel" https://github.com/LineageOS/android_kernel_oneplus_sm8250.git "$KERNEL_REV"
-fetch "$WORK/BakaSU" https://github.com/Baka-SU/BakaSU.git cac1e79355ef451539f5c5ba9dc2bda1c64069de
+fetch "$WORK/BakaSU" https://github.com/Baka-SU/BakaSU.git "$BAKASU_REV"
 git -C "$WORK/BakaSU" fetch --unshallow
 test "$(git -C "$WORK/BakaSU" rev-parse --is-shallow-repository)" = false
 fetch "$WORK/mkbootimg" https://android.googlesource.com/platform/system/tools/mkbootimg d2bb0af5ba6d3198a3e99529c97eda1be0b5a093

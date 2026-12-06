@@ -15,7 +15,7 @@ from pathlib import Path
 
 API = 'https://download.lineageos.org/api/v2/devices/kebab/builds'
 KERNEL = 'LineageOS/android_kernel_oneplus_sm8250'
-BAKASU = 'cac1e79355ef451539f5c5ba9dc2bda1c64069de'
+BAKASU = '8b98ae9133db451b18069e162fd888742f7d2dd3'
 HEX = re.compile(r'[0-9a-f]{64}\Z')
 
 
